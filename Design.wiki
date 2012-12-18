@@ -105,6 +105,6 @@ Public path is: /static/public/content.ext, you can put files in subdirectory.
 
 ## MULTILANGUAGE
 
-Put your json file in locales directory, on config.js the application read automatically all locales files and add them to locales. In config.js a HBS helper allow the rendering of locales that in view have the form: `{{l10n "handler" "language"}}`
+Put your json file in locales directory, on config.js the application read automatically all locales files and add them to locales. In config.js a HBS helper allow the rendering of locales that in view have the form: `{{translate "handler" session.language}}`
 The language is set in the application by the user with a session varialbe, in res.render pass this variable as hbs locals with: language: req.session.language.
-In message use in express-validatore name the value of the words to translate setted in locales, attention to use language value in each condition, remember to use ../lanugage (see message div in layout.hbs).
+In message use in express-validator name the value of the words to translate setted in locales, attention to use language value in each condition, remember to use ../lanugage (see message div in layout.hbs).
