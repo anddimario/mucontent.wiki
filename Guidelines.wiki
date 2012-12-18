@@ -1,23 +1,5 @@
-# LIBRARY AND SOFTWARE
-
-- ExpressJs: application, routing and sessions managment
-- Express-Validator: validation system based on node-validator
-- Redis: Redis database managment
-- Connect-Redis: use Redis to store sessions     
-- Hbs: templating with mustache
-- Socket.io: realtime application
-- MongoDB: MongoDB database managment
-- Knox: Amazon S3 library
-- Fbgraph: facebook api sdk
-- Winston: async logging
-
-Development:
-- Mocha: test framework
-- Request: make request for tests
-
-The application use a Redis database to store sessions and user database.
-
 # SECURITY
+===============
 
 - HTTPS (you can choose it in config.js)
 - Crypted sha1 passwords with salt implementation
@@ -25,9 +7,10 @@ The application use a Redis database to store sessions and user database.
 - Form fields validations
 
 # DEVELOPMENT PHASES
-
+=====================
 
 # POSSIBLE IN FUTURE
+=====================
 
 - limit user login attemps, IP address for login, login time
 - limit system and error message information
