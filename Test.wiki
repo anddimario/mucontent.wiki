@@ -2,7 +2,7 @@ Run application tests (into document root, after dev dependencies install):
 
 `./node_modules/.bin/mocha --reporter spec`
 
-**NOTE**: If you want verbose mode, you can set `verbose` to true in: test/test.js
+NOTE: If you want verbose mode, you can set `verbose` to true in: test/test.js
 
 Example results:
 

@@ -1,58 +1,58 @@
 ## FILE STRUCTURE
 
-**/APP.JS** : Start application with cluster process for multicore CPU
+/APP.JS : Start application with cluster process for multicore CPU
 
-**/CONFIG.JS** : ExpressJs application definition and other application parameters
+/CONFIG.JS : ExpressJs application definition and other application parameters
 
-**/PACKAGE.JS** : Application information
+/PACKAGE.JS : Application information
 
-**/README.MD** : Deploy and settings information
+/README.MD : Deploy and settings information
 
-**/REALTIME.JS** : Socket.io definition for realtime applications
+/REALTIME.JS : Socket.io definition for realtime applications
 
-**/LIB** : Utility library
+/LIB : Utility library
 
-**/LIB/UTILS.JS** : Applications utility functions
+/LIB/UTILS.JS : Applications utility functions
 
-**/CONTROLLER** : Controller directory for MVC framework
+/CONTROLLER : Controller directory for MVC framework
 
-**/CONTROLLER/MISC.JS** : The basic controller for standard path
+/CONTROLLER/MISC.JS : The basic controller for standard path
 
-**/MODELS/BASE.JS** : Dynamic models class to communicate with mongodb
+/MODELS/BASE.JS : Dynamic models class to communicate with mongodb
 
-**/LOGS** : The application log directory
+/LOGS : The application log directory
 
-**/LOGS/app.log** : The application log file
+/LOGS/app.log : The application log file
 
-**/LOGS/access.log** : Requests and informations log
+/LOGS/access.log : Requests and informations log
 
-**/VIEW** : View file
+/VIEW : View file
 
-**/VIEW/index.hbs** : First view implementation with login form
+/VIEW/index.hbs : First view implementation with login form
 
-**/VIEW/private.hbs** : the private page
+/VIEW/private.hbs : the private page
 
-**/VIEW/login.hbs** : the login page
+/VIEW/login.hbs : the login page
 
-**/VIEW/50x.hbs** : the 50x errors page
+/VIEW/50x.hbs : the 50x errors page
 
-**/VIEW/40x.hbs** : the 40x errors page
+/VIEW/40x.hbs : the 40x errors page
 
-**/PUBLIC** : the application public file (image, js, css etc), on html you can add static/public/style.css as relative url to access to example stylesheet. All user can request to this directory
+/PUBLIC : the application public file (image, js, css etc), on html you can add static/public/style.css as relative url to access to example stylesheet. All user can request to this directory
 
-**/PUBLIC/style.css** : a minimal stylesheet
+/PUBLIC/style.css : a minimal stylesheet
 
-**/PRIVATE** : the application private file (image, js, css etc), on html you can add static/private/style.css as relative url to access to example stylesheet. Only authenticated user can access to them
+/PRIVATE : the application private file (image, js, css etc), on html you can add static/private/style.css as relative url to access to example stylesheet. Only authenticated user can access to them
 
-**/PRIVATE/style.css** : a minimal stylesheet for private user
+/PRIVATE/style.css : a minimal stylesheet for private user
 
-**/SCRIPT** : utility bash script or management script separeted from the application
+/SCRIPT : utility bash script or management script separeted from the application
 
-**/SCRIPT/iptables-firewall** : create the firewall iptables rules
+/SCRIPT/iptables-firewall : create the firewall iptables rules
 
-**LOCALES** : languages formatted in json
+LOCALES : languages formatted in json
 
-**TEMPLATE** : the mail templates separeted by language
+TEMPLATE : the mail templates separeted by language
 
 ## CLUSTER IMPLEMENTATION 
 
