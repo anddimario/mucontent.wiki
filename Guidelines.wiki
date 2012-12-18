@@ -1,6 +1,4 @@
-= GUIDELINES =
-
-== 2.1 LIBRARY AND SOFTWARE ==
+## LIBRARY AND SOFTWARE
 
 - ExpressJs: application, routing and sessions managment
 - Express-Validator: validation system based on node-validator
@@ -19,19 +17,18 @@ Development:
 
 The application use a Redis database to store sessions and user database.
 
-== 2.2 SECURITY ==
+## SECURITY
 
 - HTTPS (you can choose it in config.js)
 - Crypted sha1 passwords with salt implementation
 - User action and request logging
 - Form fields validations
 
-== 2.3 DEVELOPMENT PHASES ==
+## DEVELOPMENT PHASES
 
 
-== 2.4 POSSIBLE IN FUTURE ==
+## POSSIBLE IN FUTURE
 
-- strong password (alphanumeric with 8 minum character)
 - limit user login attemps, IP address for login, login time
 - limit system and error message information
 - deactive corrupted users
