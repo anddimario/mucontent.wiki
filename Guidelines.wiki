@@ -1,5 +1,4 @@
 # SECURITY
-===============
 
 - HTTPS (you can choose it in config.js)
 - Crypted sha1 passwords with salt implementation
@@ -7,10 +6,8 @@
 - Form fields validations
 
 # DEVELOPMENT PHASES
-=====================
 
 # POSSIBLE IN FUTURE
-=====================
 
 - limit user login attemps, IP address for login, login time
 - limit system and error message information
