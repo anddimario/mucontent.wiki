@@ -1,0 +1,20 @@
+A login application
+
+# APPLICATION DESIGN 
+
+- [[Guidelines|Guidelines]]\\      
+- [[Design|Design]]\\      
+- [[Test|Test]]      
+
+# DEVELOPMENT KNOWLEDGE 
+
+- [[Logging Request|Logging]]\\
+- [[Restricted Access|Restricted]]\\
+- [[Add Modules|Modules]]\\
+- [[Realtime Application|Realtime]]
+
+# IN PRODUCTION 
+
+- [[Configure Monit|Monit]]\\     
+- [[Configure Upstart Service|Upstart]]\\
+- [[Database|Database]]\\

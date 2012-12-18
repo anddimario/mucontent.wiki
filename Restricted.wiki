@@ -1,0 +1,4 @@
+You can add in a route some function before the normal response to manage the access from lib/utils.js, in particoular:  
+- restricted: disable routing if user isn't connected
+- already_auth: disable routing if user is connected and redirect to /private
+

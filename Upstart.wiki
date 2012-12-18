@@ -1,0 +1,30 @@
+Write this /etc/init/mucontent.conf:
+
+`#!upstart`   
+`description "MuContent"`    
+`author      "Andrea Di Mario"`     
+
+`start on startup`    
+`stop on shutdown`    
+
+`script`    
+`# Create Pid file for monitoring`     
+`echo $$ > /var/run/mucontent.pid`    
+`chdir /path_to_app_root`    
+`exec /usr/local/bin/node app.js >> /var/log/mucontent.log 2>&1`    
+`rspawn`   
+`end script`     
+
+`pre-start script`     
+`echo "Starting MuContent" >> /var/log/mucontent.log`   
+`end script`     
+
+`pre-stop script`   
+`rm /var/run/mucontent.pid`   
+`echo "Stopping MuContent" >> /var/log/mucontent.log`   
+`end script`     
+
+`respawn limit 3 60`    
+
+Then, you can run: `start mucontent`, `status mucontent`, `restart mucontent` and `stop mucontent`
+

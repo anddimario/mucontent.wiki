@@ -1,0 +1,4 @@
+The application use MongoDB with a dynamic class to set information as JSON. You can set the database name and parameters in params.js.
+
+Redis is used for cache and sessions. 
+

@@ -1,0 +1,4 @@
+## 3.11 REALTIME APPLICATION
+
+Set in config.js the `realtime` variable to true and in realtime.js vrite your socket.io definition.    
+Write in realtime.js the server side application, then create a view with the client side application and add a route into a controller to render the page.

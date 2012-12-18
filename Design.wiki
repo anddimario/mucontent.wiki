@@ -1,0 +1,110 @@
+## FILE STRUCTURE
+
+**/APP.JS** : Start application with cluster process for multicore CPU
+
+**/CONFIG.JS** : ExpressJs application definition and other application parameters
+
+**/PACKAGE.JS** : Application information
+
+**/README.MD** : Deploy and settings information
+
+**/REALTIME.JS** : Socket.io definition for realtime applications
+
+**/LIB** : Utility library
+
+**/LIB/UTILS.JS** : Applications utility functions
+
+**/CONTROLLER** : Controller directory for MVC framework
+
+**/CONTROLLER/MISC.JS** : The basic controller for standard path
+
+**/MODELS/BASE.JS** : Dynamic models class to communicate with mongodb
+
+**/LOGS** : The application log directory
+
+**/LOGS/app.log** : The application log file
+
+**/LOGS/access.log** : Requests and informations log
+
+**/VIEW** : View file
+
+**/VIEW/index.hbs** : First view implementation with login form
+
+**/VIEW/private.hbs** : the private page
+
+**/VIEW/login.hbs** : the login page
+
+**/VIEW/50x.hbs** : the 50x errors page
+
+**/VIEW/40x.hbs** : the 40x errors page
+
+**/PUBLIC** : the application public file (image, js, css etc), on html you can add static/public/style.css as relative url to access to example stylesheet. All user can request to this directory
+
+**/PUBLIC/style.css** : a minimal stylesheet
+
+**/PRIVATE** : the application private file (image, js, css etc), on html you can add static/private/style.css as relative url to access to example stylesheet. Only authenticated user can access to them
+
+**/PRIVATE/style.css** : a minimal stylesheet for private user
+
+**/SCRIPT** : utility bash script or management script separeted from the application
+
+**/SCRIPT/iptables-firewall** : create the firewall iptables rules
+
+**LOCALES** : languages formatted in json
+
+**TEMPLATE** : the mail templates separeted by language
+
+## CLUSTER IMPLEMENTATION 
+
+Cluster is a Node.js library (http://nodejs.org/api/cluster.html) that allow to the node application to scale on a multicore. It forks a process for each core and allow the communication from this process and the regeneration if one of this process died.
+
+This implementation is in APP.JS and if the started process is the master (no other process in the system), the application forks processes based on the CPUs’ core number. More information on code comments.
+
+## THE CONFIGURATION FILE
+
+The PARAMS.JS file is used to store all the app informations in the “Params” object. Then in CONFIG.JS the “Application” method allow the application instance with ExpressJs parameters and there is Realtime definition.
+
+## THE STATIC VIEWS 
+
+The views use hbs as engine and get some information standard into the locals, for example:\\
+- connected: get req.session.connected value (true or false) to see if user is connected and render private content in the view into `{{#if connected}} ... {{/if}}`\\
+- title: the application title set in params.js into Params object
+- role: get req.session.role to know the user role and allow restricted function
+You can add statics views in views directory and set them in static_route array in params.js
+
+## THE LOGGING REQUEST UTIL
+
+In UTILS.JS, it is used to logging request and other information  about user on ./logs/access.log. This function is used on routing system, for example:
+
+	app.get('/', utils.accesslog, function(req, res){
+		….
+	});
+
+Log format:
+
+Date - Remote Request Address - Request Method - Request Url - Request Host - User (only logged user)
+
+## THE RESTRICTED UTIL
+
+In UTILS.JS, it is a function used to test if user have right permission for access the resource. This function is used on routing system like logging function.
+Roles are defined by the user for each route or template function. For routing, you must insert in params.js a value in routing_acl like:   
+{route: '/messages', acl: {0: true, 1: true}} 
+where acl are the user role number and if is allowed. If you have ajax function you can add: `ajax:true` and the function call a specific method.
+
+In views is set an helper to check the user role, so you can set block for a role or roles with:
+        {{#checkRole session.role "0,"}}
+		.......
+        {{/checkRole}}
+This allow for example only admin, defined by second argument that is a comma-separated list of roles.
+
+## THE STATIC FILES: PRIVATE OR PUBLIC
+
+There are to kind of files: private and public (directory in project document root). The file are served with ExpressJS static features, defined in config.js.     
+You can add static content in view and user can see private content only if authenticated, for example, you can add private content by the path: /static/private/content.ext
+Public path is: /static/public/content.ext, you can put files in subdirectory.
+
+## MULTILANGUAGE
+
+Put your json file in locales directory, on config.js the application read automatically all locales files and add them to locales. In config.js a HBS helper allow the rendering of locales that in view have the form: `{{l10n "handler" "language"}}`
+The language is set in the application by the user with a session varialbe, in res.render pass this variable as hbs locals with: language: req.session.language.
+In message use in express-validatore name the value of the words to translate setted in locales, attention to use language value in each condition, remember to use ../lanugage (see message div in layout.hbs).

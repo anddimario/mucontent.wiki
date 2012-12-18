@@ -1,0 +1,9 @@
+Edit the /etc/monit/monitrc with:    
+
+`#!monit`        
+`set logfile /var/log/monit.log`       
+ 
+`# Restart the service`       
+`check process nodejs with pidfile "/var/run/mucontent.pid"`      
+`start program = "/sbin/start mucontent"`      
+`stop program = "/sbin/stop mucontent"` 
