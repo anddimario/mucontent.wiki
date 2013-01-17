@@ -1,6 +1,4 @@
-# DESIGN
-
-## FILE STRUCTURE
+# FILE STRUCTURE
 
 /APP.JS : Start application with cluster process for multicore CPU
 
@@ -56,17 +54,17 @@ LOCALES : languages formatted in json
 
 TEMPLATE : the mail templates separeted by language
 
-## CLUSTER IMPLEMENTATION 
+# CLUSTER IMPLEMENTATION 
 
 Cluster is a Node.js library (http://nodejs.org/api/cluster.html) that allow to the node application to scale on a multicore. It forks a process for each core and allow the communication from this process and the regeneration if one of this process died.
 
 This implementation is in APP.JS and if the started process is the master (no other process in the system), the application forks processes based on the CPUs’ core number. More information on code comments.
 
-## THE CONFIGURATION FILE
+# THE CONFIGURATION FILE
 
 The PARAMS.JS file is used to store all the app informations in the “Params” object. Then in CONFIG.JS the “Application” method allow the application instance with ExpressJs parameters and there is Realtime definition.
 
-## THE STATIC VIEWS 
+# THE STATIC VIEWS 
 
 The views use hbs as engine and get some information standard into the locals, for example:\\
 - connected: get req.session.connected value (true or false) to see if user is connected and render private content in the view into `{{#if connected}} ... {{/if}}`\\
@@ -74,7 +72,7 @@ The views use hbs as engine and get some information standard into the locals, f
 - role: get req.session.role to know the user role and allow restricted function
 You can add statics views in views directory and application find them
 
-## THE LOGGING REQUEST UTIL
+# THE LOGGING REQUEST UTIL
 
 In UTILS.JS, it is used to logging request and other information  about user on ./logs/access.log. This function is used on routing system, for example:
 
@@ -86,11 +84,11 @@ Log format:
 
 Date - Remote Request Address - Request Method - Request Url - Request Host - User (only logged user)
 
-## THE RESTRICTED UTIL
+# THE RESTRICTED UTIL
 
 In UTILS.JS, it is a function used to test if user have right permission for access the resource. This function is used on routing system like logging function.
 Roles are defined by the user for each route or template function. For routing, you must insert in params.js a value in routing_acl like:   
-{route: '/messages', acl: {0: true, 1: true}} 
+	{route: '/messages', acl: {0: true, 1: true}} 
 where acl are the user role number and if is allowed. If you have ajax function you can add: `ajax:true` and the function call a specific method.
 
 In views is set an helper to check the user role, so you can set block for a role or roles with:
@@ -99,24 +97,25 @@ In views is set an helper to check the user role, so you can set block for a rol
         {{/checkRole}}
 This allow for example only admin, defined by second argument that is a comma-separated list of roles.
 
-## THE STATIC FILES: PRIVATE OR PUBLIC
+# THE STATIC FILES: PRIVATE OR PUBLIC
 
 There are to kind of files: private and public (directory in project document root). The file are served with ExpressJS static features, defined in config.js.     
 You can add static content in view and user can see private content only if authenticated, for example, you can add private content by the path: /static/private/content.ext
 Public path is: /static/public/content.ext, you can put files in subdirectory.
 
-## MULTILANGUAGE
+# MULTILANGUAGE
 
 Put your json file in locales directory, on config.js the application read automatically all locales files and add them to locales. In config.js a HBS helper allow the rendering of locales that in view have the form: `{{translate "handler" session.language}}`
 The language is set in the application by the user with a session varialbe, in res.render pass this variable as hbs locals with: language: req.session.language.
 In message use in express-validator name the value of the words to translate setted in locales, attention to use language value in each condition, remember to use ../lanugage (see message div in layout.hbs).
 
-## MENU ITEM
+# MENU ITEM
 
 Write in params.js your menu item in menu, title is the handler in the locales files to get the title based on language, you can set icon too.    
 Examples:
      {title: "search", path: "/test", acl: {0: true, 1: false}, icon: 'icon-off'}, // If you set acl, you resticted the role
      {title: "you", path: "/you"} // If you don't set acl, all can access
      
-## MAINTENANCE MODE
+# MAINTENANCE MODE
+
 You can set this mode in params.js and the allowed ip and the message.

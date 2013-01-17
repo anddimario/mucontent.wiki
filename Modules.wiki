@@ -1,21 +1,21 @@
 
 You must create a controller into controllers directory (./controller) like:
 
->function route(app) {     
->	app.get('/path', function (req, res) { .. } });     
->	....    
->}
+`````function route(app) {     
+	app.get('/path', function (req, res) { .. } });     
+	....    
+}
 
->exports.route = route;
+exports.route = route;`````
 
 The application read automatically the new controller as module.
 On APP.JS the application get the controller file list then add them to application as requirements and call the controller’s “route()” function that get the application setup as  parameter:
 
-	fs.readdir(__dirname + '/controller', function (err, files) {    
-		files.forEach(function(item) {     
-			require('./controller/'+item).route(app);     
-		});    
+`````fs.readdir(__dirname + '/controller', function (err, files) {    
+	files.forEach(function(item) {     
+		require('./controller/'+item).route(app);     
 	});    
+});`````
 
 This code is used to implement the MVC framework with the controller load on app, you can see a similar implementation here: https://github.com/visionmedia/express/tree/master/examples/mvc
 
