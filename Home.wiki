@@ -1,18 +1,17 @@
 # APPLICATION DESIGN 
 
-## [[Guidelines|Guidelines]]     
 ## [[Design|Design]]    
 ## [[Test|Test]]      
 
 # DEVELOPMENT KNOWLEDGE 
 
-## [[Logging Request|Logging]]
-## [[Restricted Access|Restricted]]
-## [[Add Modules|Modules]]
-## [[Realtime Application|Realtime]]
+## [[Logging|Logging Request]]
+## [[Restricted|Restricted Access]]
+## [[Modules|Add Modules]]
+## [[Realtime|Realtime Application]]
 
 # IN PRODUCTION 
 
-## [[Configure Monit|Monit]]     
-## [[Configure Upstart Service|Upstart]]
+## [[Monit|Configure Monit]]     
+## [[Upstart|Configure Upstart Service]]
 ## [[Database|Database]]

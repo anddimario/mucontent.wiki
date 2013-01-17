@@ -1,3 +1,5 @@
+# DESIGN
+
 ## FILE STRUCTURE
 
 /APP.JS : Start application with cluster process for multicore CPU
