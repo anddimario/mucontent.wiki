@@ -26,17 +26,17 @@
 
 /LOGS/access.log : Requests and informations log
 
-/VIEW : View file
+/SITES: Directory for each site, each directory have the mapped site name
 
-/VIEW/index.hbs : First view implementation with login form
+/SITES/SITENAME/VIEW : View file for each site
 
-/VIEW/private.hbs : the private page
+/SITES/SITENAME/VIEW/layout.hbs : the layout 
 
-/VIEW/login.hbs : the login page
+/SITES/SITENAME/VIEW/index.hbs : the index
 
-/VIEW/50x.hbs : the 50x errors page
+/SITES/SITENAME/VIEW/50x.hbs : the 50x errors page
 
-/VIEW/40x.hbs : the 40x errors page
+/SITES/SITENAME/VIEW/40x.hbs : the 40x errors page
 
 /PUBLIC : the application public file (image, js, css etc), on html you can add static/public/style.css as relative url to access to example stylesheet. All user can request to this directory
 
@@ -44,17 +44,19 @@
 
 /PRIVATE : the application private file (image, js, css etc), on html you can add static/private/style.css as relative url to access to example stylesheet. Only authenticated user can access to them
 
-/PRIVATE/style.css : a minimal stylesheet for private user
+/SITES/SITENAME/LOCALES : languages 
 
-/SCRIPT : utility bash script or management script separeted from the application
+/SITES/SITENAME/TEMPLATE : the mail templates separeted by language
 
-/SCRIPT/iptables-firewall : create the firewall iptables rules
+/SITES/SITENAME/SETTINGS : the site settings 
 
-LOCALES : languages formatted in json
+/SITES/SITENAME/SETTINGS/MISC.js : misc settings 
 
-TEMPLATE : the mail templates separeted by language
+/SITES/SITENAME/SETTINGS/ROUTE.js : routing settings and permissions 
 
-# CLUSTER IMPLEMENTATION 
+/SITES/SITENAME/SETTINGS/MENU.js : menu settings 
+
+# CLUSTER IMPLEMENTATION
 
 Cluster is a Node.js library (http://nodejs.org/api/cluster.html) that allow to the node application to scale on a multicore. It forks a process for each core and allow the communication from this process and the regeneration if one of this process died.
 
@@ -62,15 +64,16 @@ This implementation is in APP.JS and if the started process is the master (no ot
 
 # THE CONFIGURATION FILE
 
-The PARAMS.JS file is used to store all the app informations in the “Params” object. Then in CONFIG.JS the “Application” method allow the application instance with ExpressJs parameters and there is Realtime definition.
+The PARAMS.JS file is used to store all the app informations in the “Params” object (database connection, realtime enable/disable ecc). Then in CONFIG.JS the “Application” method allow the application instance with ExpressJs parameters and there is Realtime definition.
+For each site you have "SETTINGS" directory where you can write site settings.
 
 # THE STATIC VIEWS 
 
-The views use hbs as engine and get some information standard into the locals, for example:\\
+The views is based on hbs as engine and get some information standard into the locals, for example:\\
 - connected: get req.session.connected value (true or false) to see if user is connected and render private content in the view into `{{#if connected}} ... {{/if}}`\\
-- title: the application title set in params.js into Params object
+- title: the application title set in misc.js object for each site
 - role: get req.session.role to know the user role and allow restricted function
-You can add statics views in views directory and application find them
+You can add statics views in views directory and application find them. Each site has personal view directory, then the application map them.
 
 # THE LOGGING REQUEST UTIL
 
@@ -87,7 +90,7 @@ Date - Remote Request Address - Request Method - Request Url - Request Host - Us
 # THE RESTRICTED UTIL
 
 In UTILS.JS, it is a function used to test if user have right permission for access the resource. This function is used on routing system like logging function.
-Roles are defined by the user for each route or template function. For routing, you must insert in params.js a value in routing_acl like:   
+Roles are defined by the user for each route or template function. For routing, you must insert in route.js for each site a value in routing_acl like:   
 	{route: '/messages', acl: {0: true, 1: true}} 
 where acl are the user role number and if is allowed. If you have ajax function you can add: `ajax:true` and the function call a specific method.
 
@@ -105,17 +108,18 @@ Public path is: /static/public/content.ext, you can put files in subdirectory.
 
 # MULTILANGUAGE
 
-Put your json file in locales directory, on config.js the application read automatically all locales files and add them to locales. In config.js a HBS helper allow the rendering of locales that in view have the form: `{{translate "handler" session.language}}`
+Put your json file in locales directory, on config.js the application read automatically all locales files and add them to locales. In config.js a HBS helper allow the rendering of locales that in view have the form: `{{translate "handler" session.language mapping}}`
 The language is set in the application by the user with a session varialbe, in res.render pass this variable as hbs locals with: language: req.session.language.
+The mapping variable allow to find the right locale variable for each site, it's an app variable that store the site name (res.locals.mapping).
 In message use in express-validator name the value of the words to translate setted in locales, attention to use language value in each condition, remember to use ../lanugage (see message div in layout.hbs).
 
 # MENU ITEM
 
-Write in params.js your menu item in menu, title is the handler in the locales files to get the title based on language, you can set icon too.    
+Write in menu.js for each site your menu , title is the handler in the locales files to get the title based on language, you can set icon too.    
 Examples:
      {title: "search", path: "/test", acl: {0: true, 1: false}, icon: 'icon-off'}, // If you set acl, you resticted the role
      {title: "you", path: "/you"} // If you don't set acl, all can access
      
 # MAINTENANCE MODE
 
-You can set this mode in params.js and the allowed ip and the message.
+You can set this mode in misc.js for each site and the allowed ip and the message.
