@@ -18,3 +18,10 @@ On APP.JS the application get the controller file list then add them to applicat
 
 This code is used to implement the MVC framework with the controller load on app, you can see a similar implementation here: https://github.com/visionmedia/express/tree/master/examples/mvc
 To get the sitename used for database for example, you can use res.locals.mapping (see other module).
+
+# REQUIREMENTS
+
+MuContent's basic requirements for modules are:
+var utils = require('../lib/utils'); -> The package where you can find utils function, like log, restriction etc.
+var Models = require('../models/base'); -> The Model package to comunicate with MongoDb
+var hbs = require('../lib/hbs'); -> The hbs library rewrote for MuContent. 

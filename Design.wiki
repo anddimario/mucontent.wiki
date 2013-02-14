@@ -4,6 +4,8 @@
 
 /CONFIG.JS : ExpressJs application definition and other application parameters
 
+/PARAMS.JS : Application parameters
+
 /PACKAGE.JS : Application information
 
 /README.MD : Deploy and settings information
@@ -43,6 +45,8 @@
 /PUBLIC/style.css : a minimal stylesheet
 
 /PRIVATE : the application private file (image, js, css etc), on html you can add static/private/style.css as relative url to access to example stylesheet. Only authenticated user can access to them
+
+/SITES/SITENAME/favicon.ico : Your favicon file 
 
 /SITES/SITENAME/LOCALES : languages 
 
@@ -99,6 +103,13 @@ In views is set an helper to check the user role, so you can set block for a rol
 		.......
         {{/checkRole}}
 This allow for example only admin, defined by second argument that is a comma-separated list of roles.
+
+# BASIC ROLE
+
+0: admin
+1: user
+1000: guest
+You can set all role you want and modify them for single routing or item.
 
 # THE STATIC FILES: PRIVATE OR PUBLIC
 
