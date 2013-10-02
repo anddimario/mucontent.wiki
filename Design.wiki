@@ -78,6 +78,7 @@ The views is based on hbs as engine and get some information standard into the l
 - title: the application title set in misc.js object for each site
 - role: get req.session.role to know the user role and allow restricted function
 You can add statics views in views directory and application find them. Each site has personal view directory, then the application map them.
+Note: View can't be empty, because handlebars give back an error
 
 # THE LOGGING REQUEST UTIL
 
