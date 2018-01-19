@@ -1,4 +1,0 @@
-There are two kind of logging in lib/utils.js: application logging and route/informations logging. The logging uses winston library for async writing.   
-The application logging (applog) is used to set all kind of log (error from application, from db etc) in logs/app.log. This function get two value: the log level and the string to write on log.
-The route/information logging (accesslog) traces information about request route and user etc and store them in logs/access.log.
-
