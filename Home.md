@@ -3,7 +3,7 @@
 ```
 { 
   path: '/example',
-  host: 'www.example.com',
+  host: 'example.com', // without www, mucontent remove it from host header, this allow redirect www and without www on the same route
   method: '<HTTP_METHOD>',
   permissions: ['roleA'], // optional, roles' allowed list
   service: 'example', // optional, directory in services/ used to execute response
