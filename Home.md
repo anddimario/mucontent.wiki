@@ -28,7 +28,7 @@ db.routes.insert({
   service: 'hello-world',
   widgets: ['hello-world'],
   middlewares: ['hello-world'],
-  view: 'This is a <b><%= helloWorldWidget %></b><br><%= service %>',
+  view: 'This is a <b>{{ helloWorldWidget }}</b><br>{{ service }}',
   headers: {
     'Content-Type': 'text/html',
   }
@@ -37,10 +37,10 @@ db.routes.insert({
 **NOTE** Middlewares are executed in the defined order and before the service, widgets are executed in parallel with service.
 
 ### Templates and views
-In `templates` directory there are header and footer for each site (`<SITE_HOST>-header.ejs` and `<SITE_HOST>-footer.ejs`), and for errors (`<SITE_HOST>-error-header.ejs` and `<SITE_HOST>-error-footer.ejs`) . Views are stored in each route saved on mongodb.
+In `templates` directory there are header and footer for each site (`<SITE_HOST>-header.html` and `<SITE_HOST>-footer.html`), and for errors (`<SITE_HOST>-error-header.html` and `<SITE_HOST>-error-footer.html`) . Views are stored in each route saved on mongodb.
 
 ### Additional header and footer
-You can add additional header and footer for every route, for example for javascript or css. Add in your header template: `<%= additionalHeader %>` of in footer: `<%= additionalHeader %>`    
+You can add additional header and footer for every route, for example for javascript or css. Add in your header template: `{{ additionalHeader }}` of in footer: `{{ additionalHeader }}`    
 Then in your route object in mongodb add the fields.   
 **NOTE** This fields must be strings.
 
@@ -74,7 +74,7 @@ db.routes.insert({
   service: 'hello-world',
   widgets: ['hello-world'],
   middlewares: ['hello-world', 'cookie', 'authorize'],
-  view: 'This is a <b><%= helloWorldWidget %></b><br><%= service %>',
+  view: 'This is a <b>{{ helloWorldWidget }}</b><br>{{ service }}',
   headers: {
     'Content-Type': 'text/html',
   }
@@ -91,7 +91,7 @@ db.routes.insert({
   host: 'localhost:3000',
   method: 'get',
   middlewares: ['cookie'],
-  view: '<%= myText %>',
+  view: '{{ myText }}',
   headers: {
     'Content-Type': 'text/html',
   },
@@ -117,7 +117,7 @@ db.routes.insert({
   service: 'hello-world',
   widgets: ['hello-world'],
   middlewares: ['hello-world', 'validation'],
-  view: 'This is a <b><%= helloWorldWidget %></b><br><%= service %>',
+  view: 'This is a <b>{{ helloWorldWidget }}</b><br>{{ service }}',
   headers: {
     'Content-Type': 'text/html',
   },
