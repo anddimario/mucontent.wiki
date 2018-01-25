@@ -15,6 +15,7 @@
   cached: true, // optional, if set and true, routes are export in memory on app startup
   additionalHeader: '', // optional, add header informations
   additionalFooter: '', // optional, add footer informations
+  validators: {}, // optional, ajv style json
 }
 ```
 
