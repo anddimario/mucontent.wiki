@@ -136,3 +136,10 @@ db.routes.insert({
 ### Redirection
 If you need a redirection, set the header in `headers` values as:    
 `'Location': <YOUR_ADDRESS>`
+
+### Rate Limit
+Requirements:
+- create an index for your db: `db.limiters.createIndex( { "createdAt": 1 }, { expireAfterSeconds: 60 } )`
+- add to route the middleware `limiter`
+- add in your routes the variable: `rateLimit: X` (where X is the max requests' number)    
+**NOTE** rate limit window is setted as 1 min
