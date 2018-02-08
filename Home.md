@@ -143,3 +143,6 @@ Requirements:
 - add to route the middleware `limiter`
 - add in your routes the variable: `rateLimit: X` (where X is the max requests' number)    
 **NOTE** rate limit window is setted as 1 min
+
+### Projections
+In routes object could be add a `projection` field that is passed in services by `req.routeInformations.projection` and could be used to get specific fields from mongodb. You can see an example on contents module.
